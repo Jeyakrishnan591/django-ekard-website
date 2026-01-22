@@ -1,0 +1,55 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+Shop | ekart
+{% endblock title %}
+
+{% block content %}
+
+<section class="bg-light py-5 my-4">
+  <div class="container">
+
+    <!-- Title -->
+    <div class="row">
+      <div class="col-12">
+        <h4 class="mb-3">{{ products }} Details</h4>
+        <hr style="border-color:#bbb;">
+      </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="row align-items-start">
+
+      <!-- LEFT: Image -->
+      <div class="col-md-4 text-center my-3 py-5" style="border: 2px solid #bbb; border-radius: 20px;">
+        <img src="{{ products.product_image.url }}"
+             class="img-fluid rounded"
+             alt="{{ products }}">
+      </div>
+
+      <!-- RIGHT: Description -->
+      <div class="col-md-8 my-3 py-5">
+        <h5 class="text-success fw-bold">{{ products }}</h5>
+        <h6 class="text-muted my-2">{{ products.vendor }}</h6>
+
+        <p class="my-3">
+          {{ products.description }}
+        </p>
+
+        <!-- Buttons -->
+        <div class="mt-4">
+          <button type="button" class="btn btn-primary me-3">
+            <i class="fa fa-shopping-cart"></i> Order Place
+          </button>
+
+          <button type="button" class="btn btn-warning">
+            <i class="fa fa-heart"></i> Add Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock content %}

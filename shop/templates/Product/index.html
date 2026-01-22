@@ -1,0 +1,40 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+Shop | ekart
+{% endblock title %}
+
+{% block content %}
+<section class="bg-light py-1">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <h4 class="mb-2">{{ category_name }} products</h4>
+        <hr style="border-color: #bbb;">
+      </div>
+    </div>
+    <div class="row">
+      {% for product in products %}
+      <div class="item col-md-5 col-lg-2 mt-3">
+        <div class="card w-100">
+          <img src="{{ product.product_image.url }}"
+               class="card-img-top"
+               alt="products">
+          <a href="{% url 'product_details' category_name product.name %}" class="text-decoration-none text-dark">
+            <div class="card-body">
+              <h6>{{ product.name }}</h6>
+              <p class="container">
+                <button class="btn btn-primary">
+                 From₹{{ product.Selling_price|floatformat:0}}
+                </button>
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock content %}

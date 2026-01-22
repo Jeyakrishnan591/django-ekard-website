@@ -1,0 +1,23 @@
+.container{
+    margin: 0%;
+    padding: 2%;
+    box-sizing: content-box;
+}
+.card{
+    padding: 3px;
+    text-align: center;
+    height: 100%;
+}
+.row{
+    padding: 3px;
+}
+.angartag,a{
+    padding: 2%;
+    text-decoration: none;
+}
+.card,img{
+    height: 100%;
+}
+/* #box-items{
+
+} */
